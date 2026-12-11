@@ -84,7 +84,8 @@ Alternatively you could swap it around and simply
 
 `dpa-encrypt(bcrypt(hmacsha384(password)))`
 
-Which is how Enhanced-Entropy V3 works.
+Enhanced Entropy V3 covers the HMAC step: it computes `bcrypt(base64(hmac-sha3(pepper, password)))`, with the pepper
+supplied as an `HmacKey`. Encrypting the stored hash (with DPA or similar) is left to you. See [Enhanced Entropy](xref:enhancedEntropy).
 
 Layering security as in order to break the password at this point you'd need to have
 

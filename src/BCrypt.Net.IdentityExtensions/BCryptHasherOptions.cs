@@ -50,4 +50,17 @@ public record BCryptHasherOptions
             _longPasswordHandling = value;
         }
     }
+
+    /// <summary>
+    /// Pre-hash scheme for new hashes (default: plain bcrypt). When changing it, add the old scheme to
+    /// <see cref="PreviousPreHashes"/> or existing hashes won't verify.
+    /// </summary>
+    public PreHashOptions PreHash { get; set; } = new();
+
+    /// <summary>
+    /// Older schemes existing hashes may use. A hash matching one verifies with
+    /// <see cref="Microsoft.AspNetCore.Identity.PasswordVerificationResult.SuccessRehashNeeded"/>, so it is re-hashed with the
+    /// current scheme.
+    /// </summary>
+    public IList<PreHashOptions> PreviousPreHashes { get; } = new List<PreHashOptions>();
 }

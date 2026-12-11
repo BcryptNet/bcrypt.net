@@ -8,7 +8,7 @@ uid: schemeVersions
 
 The library supports the following scheme versions:
 
-> Niels Provos and David Mazières designed a crypt() scheme called bcrypt based on Blowfish, and presented it at USENIX in 1999.[14]
+> Niels Provos and David Mazières designed a crypt() scheme called bcrypt based on Blowfish, and presented it at USENIX in 1999.
 
 The printable form of these hashes starts with $2$, $2a$, $2b$, $2x$ or $2y$ depending on which variant of the algorithm is used:
 
@@ -34,7 +34,7 @@ $2y$ – Post Post-2011 bug discovery, $2y$ may be used to unambiguously use the
 
 First and foremost this library originated as a port of jBCrypt, and subsequently the bcrypt revision
 was set to match, which in this case is `$2a$`.
-This has been changed as handling only the single revision causes issues cross-platform with implementations that moved
+This has been changed, as handling only the single revision causes issues cross-platform with implementations that
 altered their revision to handle migrations and other issues.
 
 Raw BCrypt APIs throw when the UTF-8 encoded password (including the revision-specific terminator) exceeds
@@ -77,7 +77,10 @@ fall) will change to generating 'b' hashes by default.
 A future release of Solar's bcrypt code should also support 'b'.
 ```
 
-**There is no difference between 2a, 2x, 2y, and 2b. They all output the same result.**
+**In this library there is no difference between 2a, 2x, 2y, and 2b. They all output the same result.**
+
+The original `$2$` revision is the exception: it doesn't append a NUL terminator to the password, and its hashes are 59
+characters long (no revision letter), so `$2$` hashes differ from the others for the same password and salt.
 
 - <https://github.com/spring-projects/spring-security/issues/3320>
 - <https://en.wikipedia.org/wiki/Crypt_(C)#Blowfish-based_scheme>

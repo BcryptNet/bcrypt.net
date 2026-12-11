@@ -8,6 +8,7 @@
     <DebugSymbols>true</DebugSymbols>
     <DebugType>embedded</DebugType>
     <Deterministic>false</Deterministic>
+    <DeterministicSourcePaths Condition="'$(ContinuousIntegrationBuild)' == 'true'">true</DeterministicSourcePaths>
     <PackageId>$(AssemblyName)</PackageId>
     <NuspecBasePath>$(MSBuildProjectDirectory)</NuspecBasePath>
     <MSBuildWarningsAsMessages>NETSDK1069</MSBuildWarningsAsMessages>
@@ -16,6 +17,7 @@
     <LangVersion>11.0</LangVersion>
 
     <PackageReadmeFile>readme.md</PackageReadmeFile>
+    <PackageReadmeSource>$(MSBuildThisFileDirectory)..\readme.md</PackageReadmeSource>
     <PackageIcon>logo.png</PackageIcon>
     <PackageIconUrl />
   </PropertyGroup>
@@ -28,8 +30,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Include="../../logo.png" Pack="true" Visible="false" PackagePath="" />
-    <None Include="../../readme.md" Pack="true" Visible="false" PackagePath="" />
+    <None Include="$(MSBuildThisFileDirectory)..\logo-128.png" Pack="true" Visible="false" PackagePath="logo.png" />
+    <None Include="$(PackageReadmeSource)" Pack="true" Visible="false" PackagePath="readme.md" />
   </ItemGroup>
 
   <PropertyGroup>
@@ -56,6 +58,15 @@
       </ItemGroup>
     </When>
   </Choose>
+
+  <Target Name="ApplyPackageVersionOverride"
+          AfterTargets="GetBuildVersion"
+          Condition="'$(PackageVersionOverride)' != ''">
+    <PropertyGroup>
+      <PackageVersion>$(PackageVersionOverride)</PackageVersion>
+      <NuGetPackageVersion>$(PackageVersionOverride)</NuGetPackageVersion>
+    </PropertyGroup>
+  </Target>
 
   <!-- Release configuration
          Enable sbom generation -->

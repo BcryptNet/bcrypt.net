@@ -5,6 +5,7 @@
 
     <AssemblyTitle>BCrypt.Net-Next</AssemblyTitle>
     <AssemblyName>BCrypt-Net-Next</AssemblyName>
+    <PackageId>BCrypt.Net-Next</PackageId>
     <RootNamespace>BCryptNet</RootNamespace>
     <DebugSymbols>false</DebugSymbols>
     <ImplicitUsings>true</ImplicitUsings>
@@ -19,7 +20,6 @@
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
     <Optimize>true</Optimize>
     <DebugType>pdbonly</DebugType>
-    <DocumentationFile>bin\Release\BCrypt.Net-Next.xml</DocumentationFile>
   </PropertyGroup>
 
   <ItemGroup Condition="'$(TargetFramework)' == 'net462'">

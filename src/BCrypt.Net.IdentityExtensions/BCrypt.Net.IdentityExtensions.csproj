@@ -5,6 +5,9 @@
     <AssemblyName>BCrypt-Net-IdentityExtensions</AssemblyName>
     <RootNamespace>BCryptNet</RootNamespace>
     <PackageId>BCrypt.Net.IdentityExtensions</PackageId>
+    <Description>A bcrypt IPasswordHasher for ASP.NET Core Identity, built on BCrypt.Net-Next. Existing Identity (v2/v3) hashes still verify and are re-hashed with bcrypt on the next login. Supports work-factor upgrades, enhanced (SHA2 or HMAC-SHA3 pre-hashed) bcrypt and migrating hashes between schemes, with options validated at startup.</Description>
+    <PackageTags>$(PackageTags);aspnetcore;identity;passwordhasher</PackageTags>
+    <PackageReadmeSource>$(MSBuildProjectDirectory)\readme.md</PackageReadmeSource>
     <RootNamespace>BCryptNet.IdentityExtensions</RootNamespace>
     <DebugSymbols>false</DebugSymbols>
 

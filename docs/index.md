@@ -21,34 +21,34 @@ It uses a variant of the Blowfish encryption algorithms keying schedule and intr
 Package: <https://www.nuget.org/packages/BCrypt.Net-Next/>
 [![NuGet](https://img.shields.io/nuget/v/BCrypt.Net-Next.svg?style=flat-square)](https://www.nuget.org/packages/BCrypt.Net-Next)
 
+### Upgrading from v4
+
+v5 is a breaking release: the namespace is now `BCryptNet`, the enhanced-entropy methods have moved to
+`BCryptExtendedV2`, and passwords that reach bcrypt's 72-byte limit (72 UTF-8 bytes or more, as the terminating NUL
+counts) throw by default. See
+[Upgrading from v4 to v5](xref:upgradingToV5).
+
+### ASP.NET Core Identity
+
+The new [`BCrypt.Net.IdentityExtensions`](https://www.nuget.org/packages/BCrypt.Net.IdentityExtensions/) package
+replaces Identity's password hasher with bcrypt. See [ASP.NET Core Identity in v5](xref:identityExtensionsAdoption).
+
 ## Quick Start
 
-## File-scoped namespaces
-
-**To Hash a password:**
-
-File-scoped namespaces are shown; imagine curly brackets if you need to.
-
-`Top level namespace`
+Hash a password when it's set, store the hash, and verify the password against the stored hash at login:
 
 ```csharp
-namespace SomeNamespace;
-
 using BCryptNet;
 
 // Hash a password
-string passwordHash =  BCrypt.HashPassword("my password");
+string passwordHash = BCrypt.HashPassword("my password");
 
-// Validate a password
-var isValid = BCrypt.Verify("my password", passwordHash);
+// Verify a password against the stored hash
+bool isValid = BCrypt.Verify("my password", passwordHash);
 ```
 
 _Note: Although this library allows you to supply your own salt, it is **highly** advisable that you allow the library to generate the salt for you.
 These methods are supplied to maintain compatibility and for more advanced cross-platform requirements that may necessitate their use._
-
-**To Verify a password** against a hash (assuming you’ve stored the hash and retrieved from storage for verification):
-
-_All previous notes about namespacing apply here too_
 
 This implementation on hashing will generate a salt automatically for you with the work factor (2^number of rounds) set to 11 (which matches the default across most implementation and is currently viewed as a good level of security/risk).
 
